@@ -187,6 +187,22 @@ flagsmith.TrackEvent(<span class="tok-s">"first_run_complete"</span>);</code></p
   </div>
 </section>
 
+<section class="wrap gapped" aria-labelledby="da-h">
+  <div class="split reveal">
+    <div class="txt">
+      <h2 class="h2" id="da-h">It also runs in a released game</h2>
+      <p>Flag Runner was written for this package. <a href="https://starfungames.com/en/games/drive-away">Drive Away</a> was not: it is a released Unity game with its own remote values and no server to fetch them from.</p>
+      <p>In a local build, one 56-line script feeds those values from Flagsmith. Setting <code>season_force</code> to 2 starts the game's Christmas season in the middle of a run.</p>
+      <p>This is a test build. The version on the stores does not contain Flagsmith.</p>
+      <p><a class="link" href="https://github.com/Harindulk/flagsmith-unity/blob/main/docs/drive-away.md">How it was wired up</a></p>
+    </div>
+    <figure class="fig framed">
+      <video src="media/drive-away.mp4" poster="media/drive-away-poster.jpg" autoplay muted loop playsinline width="960" height="540" aria-label="Drive Away mid-run: the road is green, then the ground turns white and snow falls after one flag changes"></video>
+      <figcaption>Drive Away on self-hosted Flagsmith. <code>season_force</code> changes five seconds into the run, and the run is not restarted.</figcaption>
+    </figure>
+  </div>
+</section>
+
 <section class="wrap gapped" aria-labelledby="proof-h">
   <div class="tiles reveal">
     <div class="tile head"><h2 id="proof-h">What has been checked</h2><p>Tested against self-hosted Flagsmith 2.295.2. The docs list what isn't tested yet.</p></div>
