@@ -16,7 +16,7 @@ The web build took about three minutes and succeeded on the first try (Unity 600
 
 ## What happened
 
-With a scripted player steering, `season_force` was changed from 0 to 2 twelve seconds into a run. Two seconds later the ground was white and the trees had snow on them. The run was not restarted. The take is in the demo video.
+With a scripted player steering, `season_force` was changed from 0 to 2 about five seconds into a run. Two seconds later the ground was white and the trees had snow on them. The run was not restarted. The take is in the demo video.
 
 When the flag was already 2 at load, the game opened in the Christmas season from the title screen, with its sleds, presents and decorated trees along the road.
 
