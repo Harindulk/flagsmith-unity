@@ -8,6 +8,10 @@ Change a jump height, switch off a broken feature or run an experiment on your t
 
 Community package, MIT licensed. It is not an official Flagsmith SDK.
 
+[![Watch the demo video (2:30)](docs/media/video-thumb.jpg)](https://youtu.be/MDTyBDQOfYs)
+
+**[Watch the demo (2:30)](https://youtu.be/MDTyBDQOfYs)**, or [play it in your browser](https://harindulk.github.io/flagsmith-unity/#play).
+
 ![Flag Runner changing live: run speed, the character's skin and a winter event edited in Flagsmith while the game keeps running](docs/media/live-tuning.gif)
 
 *The sample game playing itself while `server/demo.py` edits flags in a self-hosted Flagsmith. The build never changes.*
