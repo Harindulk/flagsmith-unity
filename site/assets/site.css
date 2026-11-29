@@ -165,6 +165,7 @@ section { position: relative; }
 .why-media { grid-column: 6 / -1; }
 .why-media video, .why-media img { width: 100%; border-radius: var(--r); background: var(--stage); aspect-ratio: 960 / 580; object-fit: cover; }
 .why-media video { aspect-ratio: 960 / 600; }
+figure { margin: 0; } /* the browser default (40px each side) made every picture narrower than the text on phones */
 figcaption { font-size: var(--step-small); color: var(--muted); margin-top: 10px; }
 @media (max-width: 900px) { .why-text, .why-media { grid-column: 1 / -1; } }
 
@@ -242,6 +243,7 @@ figcaption { font-size: var(--step-small); color: var(--muted); margin-top: 10px
 .split.flip .fig { grid-column: 1 / span 7; order: 1; }
 .split .txt p { max-width: 42ch; }
 .fig img { width: 100%; border-radius: var(--r); background: var(--surface); }
+.fig video { width: 100%; border-radius: var(--r); background: var(--stage); }
 .fig.framed { background: var(--surface); padding: clamp(16px, 2.4vw, 36px); border-radius: calc(var(--r) + 4px); }
 @media (max-width: 900px) { .split .txt, .split .fig, .split.flip .txt, .split.flip .fig { grid-column: 1 / -1; order: 0; } }
 

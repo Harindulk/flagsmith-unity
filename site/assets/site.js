@@ -168,4 +168,6 @@
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { rootMargin: '0px 0px -10% 0px' }) : null;
   $$('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+  // Reduced motion: looping clips wait for the visitor to press play.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) $$('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
 })();
