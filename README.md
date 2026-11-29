@@ -167,7 +167,7 @@ The hosted demo runs this experiment for real, on Flagsmith Cloud's free plan. F
 
 A visitor counts once they take over from autoplay and start a run of their own. The bot's runs and automated browsers are left out. The playground build still talks to the page instead of a server, so the page forwards two things to Flagsmith Cloud: the lookup of each visitor's `tutorial_style` (once per page load) and the experiment events. The tuning flags stay on the page, so every visitor has their own panel. If Cloud does not answer within four seconds, that visitor gets the text tutorial and is left out of the test, and the page does not retry an event that fails to send, so the counts can run a little low. The data sent is a random player ID, the variant shown and whether the first run reached 100 m.
 
-The numbers, however small, are in [docs/live-experiment.md](docs/live-experiment.md). When this was written the test had just gone live and had no players yet.
+The numbers, however small, are in [docs/live-experiment.md](docs/live-experiment.md). On 29 November it had 67 real players (32 on text, 35 on hand) and no recorded completions yet, which is unexplained so far.
 
 An exposure is recorded only when the flag is on and the identity is enrolled (`Flag.InExperiment`), so players outside the experiment never skew the results. Each player keeps the same ID between sessions (stored in `PlayerPrefs`), so they stay in the same variant. Set your own ID in the component, for example your account system's user ID, when players sign in on several devices.
 
