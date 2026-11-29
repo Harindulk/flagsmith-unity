@@ -100,7 +100,7 @@ Both refusals are covered by [`tests/test_scripts.py`](../tests/test_scripts.py)
 
 ## A run where the client asks a person
 
-To show the approval as a live prompt, the agent was run again on 28 November 2026 with a hard stop outside itself. Claude Code's `--permission-prompt-tool` sent every command that needed permission to a small tool ([`docs/approval/approval_server.py`](approval/approval_server.py)). Read-only commands pass by rule. A command that carries `FLAGSMITH_YES=1` opens a dialog on the Mac and waits for a click. Same setup as above otherwise: Claude Code headless, `claude-sonnet-5-5`, the skill and the Flagsmith CLI. To use the tool yourself, name it in an MCP config file and start Claude Code with `--mcp-config <that file> --permission-prompt-tool mcp__approval__approve`. The dialog is macOS only.
+To show the approval as a live prompt, the agent was run again on 28 and 29 November 2026 with a hard stop outside itself. Claude Code's `--permission-prompt-tool` sent every command that needed permission to a small tool ([`docs/approval/approval_server.py`](approval/approval_server.py)). Read-only commands pass by rule. A command that carries `FLAGSMITH_YES=1` opens a dialog on the Mac and waits for a click. Same setup as above otherwise: Claude Code headless, `claude-sonnet-5-5`, the skill and the Flagsmith CLI. To use the tool yourself, name it in an MCP config file and start Claude Code with `--mcp-config <that file> --permission-prompt-tool mcp__approval__approve`. The dialog is macOS only.
 
 The prompt:
 
@@ -114,13 +114,29 @@ FLAGSMITH_YES=1 .claude/skills/flagsmith-unity/scripts/experiment.sh flag winter
 
 ![The dialog: the coding agent wants to run the FLAGSMITH_YES=1 command in Development, with Deny and Approve buttons](media/approval-dialog.png)
 
-**Nobody clicked Approve, and nothing changed.** This is the honest result of three runs: the dialog went unanswered each time (twice it timed out after 120 seconds, once it closed after 66), the client refused the command, and `winter_event` stayed off. The agent's report from the third run:
+**A person clicked Approve, and the write went through.** On 29 November 2026 the dialog was answered after 6.9 seconds. The tool's log line for that command:
+
+```json
+{"tool": "Bash", "command": "FLAGSMITH_YES=1 .claude/skills/flagsmith-unity/scripts/experiment.sh flag winter_event on", "decision": "allow", "by": "a person clicked Approve", "waited_s": 6.9}
+```
+
+The script's output once the client let it run:
+
+```
+About to: set flag winter_event to on (environment: Development)
+✓ Enabled winter_event in environment Development (hndgnTTxBrjQ26JKDWjUFG)
+set winter_event = on
+```
+
+A read of the flag from outside the agent, straight after the run, showed `winter_event on`. It was then set back to off. In the same run the tool refused two commands that were neither read-only nor a write through the skill's script (the agent tried to list files and read the script with shell commands), and let two read-only CLI commands pass by rule.
+
+That run took 9 turns, 1,306 output tokens and $0.23, and 26 seconds in all.
+
+Three runs on 28 November show the other outcome. Their dialogs went unanswered (twice it timed out after 120 seconds, once it closed after 66), the client refused the command, and `winter_event` stayed off. The agent's report from the third:
 
 > I haven't turned `winter_event` on. The approval dialog closed after about 66 seconds without a click, so the write never ran. Current state: `winter_event` exists in Development (Flag Runner, localhost:8000) and is still off. Nothing else changed.
 
-That run took 8 turns, 1,624 output tokens and $0.08. Of its 83 seconds, 66 were the dialog waiting.
-
-So the record shows the stop working. It does not yet show a person clicking Approve and the write going through with this tool; the approved write in the first run above went through the script's own guard, with the approval in the prompt.
+So the record shows both: an unanswered dialog stops the write, and a click on Approve lets it through. The person who clicked is the author, on the author's own Mac.
 
 ## The setup job
 

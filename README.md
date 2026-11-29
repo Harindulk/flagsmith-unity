@@ -32,7 +32,7 @@ Built for [Flagsmith Toggle Wars](https://www.wemakedevs.org/hackathons/flagsmit
 | Track | What it asks for | Where to see it |
 |---|---|---|
 | 1. Experimentation | A clear question, versions behind a flag, a metric from events, results you can explain | [The tutorial experiment](#ab-testing-with-flagsmith-experimentation): question, a rule fixed before the deciding batch of players, result and the decision, on simulated players. The [same test on real players](docs/live-experiment.md) runs on the hosted demo |
-| 2. Agents | Flagsmith CLI, saves real time, a human approves changes, clear output | [One recorded agent run](docs/agent-run.md): 20 seconds from prompt to shipped winner (approval was given in the prompt), with the commands it ran and their output. A [second run](docs/agent-run.md#a-run-where-the-client-asks-a-person) puts the approval in a dialog outside the agent: nobody approved, so nothing changed |
+| 2. Agents | Flagsmith CLI, saves real time, a human approves changes, clear output | [One recorded agent run](docs/agent-run.md): 20 seconds from prompt to shipped winner (approval was given in the prompt), with the commands it ran and their output. A [second run](docs/agent-run.md#a-run-where-the-client-asks-a-person) puts the approval in a dialog outside the agent: unanswered, nothing changed; with a click on Approve, the flag went on |
 | 3. Open source | Self-hosted Flagsmith, integrations and developer tools, easy to reuse | [`server/`](server/) (pinned Docker Compose and a seed script), the [package](com.flagsmith.unity/) with its Editor window, and a [one-URL install](#install) |
 | 4. Agent Skill | Completes the whole job, token efficiency, creative use of the CLI, safety around production | [`skills/flagsmith-unity`](skills/flagsmith-unity/SKILL.md) and the [token counts](docs/agent-run.md) for its demo run: 1,522 output tokens |
 
@@ -53,7 +53,8 @@ Tests: 26 for the package (run in the Unity Editor, one of them against a live s
 | The same test runs on real players | [docs/live-experiment.md](docs/live-experiment.md), with the current count |
 | One player can get a different game | [Clip](docs/media/two-players.gif) of two players on one build, and the [Editor window](docs/media/editor-per-player.png) that sets it |
 | An agent can check a result and ship the winner | [Recorded run](docs/agent-run.md#what-the-agent-did) with its commands and output. Approval was in the prompt |
-| A person can stop an agent's write | [Second run](docs/agent-run.md#a-run-where-the-client-asks-a-person): the dialog went unanswered, so the flag did not change. No approved click has been recorded |
+| A person decides an agent's write | [Second run](docs/agent-run.md#a-run-where-the-client-asks-a-person): three dialogs went unanswered and the flag did not change; on the fourth a person clicked Approve after 6.9 seconds and the flag went on |
+| The package fits a game it was not written for | [Drive Away](docs/drive-away.md), a released game, in a local build: one new script, no game file changed, and a flag starts its Christmas season mid-run. One flag tested; the store build does not contain Flagsmith |
 | An agent can set a game up from nothing | [The setup job](docs/agent-run.md#the-setup-job), a separate run on a fresh project. The setup and the check-and-ship job were not recorded as one run |
 | The skill's guard blocks unapproved changes | [`tests/test_scripts.py`](tests/test_scripts.py), run on every push |
 
@@ -179,6 +180,12 @@ Type a player ID into **Only this player** and press Reload. In Play mode, **Run
 This uses Flagsmith's identity overrides through the Management API. Creating, updating and clearing an override were checked from the Editor against self-hosted Flagsmith 2.295.2.
 
 Set the refresh back to 60 seconds or more for release builds. Every refresh is an API request per player.
+
+## Also tried in a released game
+
+Flag Runner was built for this package, so it proves little about fit. [Drive Away](docs/drive-away.md) is a released game with its own remote-values system and an empty URL where the values were meant to come from. In a local build, one new 56-line script feeds that system from Flagsmith. Changing one flag starts the game's Christmas season in the middle of a run.
+
+![Drive Away before and after the flag change](docs/media/drive-away.png)
 
 ## Try the demo
 
