@@ -54,7 +54,7 @@ Tests: 26 for the package (run in the Unity Editor, one of them against a live s
 | One player can get a different game | [Clip](docs/media/two-players.gif) of two players on one build, and the [Editor window](docs/media/editor-per-player.png) that sets it |
 | An agent can check a result and ship the winner | [Recorded run](docs/agent-run.md#what-the-agent-did) with its commands and output. Approval was in the prompt |
 | A person decides an agent's write | [Second run](docs/agent-run.md#a-run-where-the-client-asks-a-person): three dialogs went unanswered and the flag did not change; on the fourth a person clicked Approve after 6.9 seconds and the flag went on |
-| The package fits a game it was not written for | [Drive Away](docs/drive-away.md), a released game, in a local build: one new script, no game file changed, and a flag starts its Christmas season mid-run. One flag tested; the store build does not contain Flagsmith |
+| The package fits a game it was not written for | [Drive Away](docs/drive-away.md), a released game, in a local build: one new script, no game file changed to add it, and a flag starts its Christmas season mid-run. One flag tested; the store build does not contain Flagsmith |
 | An agent can set a game up from nothing | [The setup job](docs/agent-run.md#the-setup-job), a separate run on a fresh project. The setup and the check-and-ship job were not recorded as one run |
 | The skill's guard blocks unapproved changes | [`tests/test_scripts.py`](tests/test_scripts.py), run on every push |
 
