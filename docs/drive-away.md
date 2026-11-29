@@ -9,7 +9,7 @@ Flag Runner was written for this package. To check that the package also fits a 
 Drive Away already had its own remote values, called traits: numbers with defaults in code that a hosted JSON file could override. The URL for that file was never set, so nothing was ever served. Flagsmith now fills that gap:
 
 1. The package was added to `Packages/manifest.json`.
-2. One new script (below, 56 lines) turns Flagsmith flags into the game's traits document. No existing game file was changed.
+2. One new script (below, 56 lines) turns Flagsmith flags into the game's traits document. Adding Flagsmith changed no existing game file.
 3. A flag named `season_force` was created on the self-hosted server with the Agent Skill's script. It maps to the game's `season.force` trait: 0 follows the calendar, 2 forces the Christmas season.
 
 The web build took about three minutes and succeeded on the first try (Unity 6000.6.0f1, IL2CPP, WebGL). In the browser the game asked the server for its flags every 2 seconds, as Flag Runner does.
@@ -22,6 +22,7 @@ When the flag was already 2 at load, the game opened in the Christmas season fro
 
 ## Limits
 
+- The build in the video also carries two small fixes to the game's roadside props (a fence model and where smashable rows sit). They were found while recording and have nothing to do with Flagsmith.
 - One flag was exercised. The bridge passes every flag that matches a known trait, including the `difficulty.*` values, but those were not tested.
 - A change made while the title screen is showing does not repaint the ground until a run starts. That is how the game redraws its palette, not a package limit.
 - The test ran against the local self-hosted server with a 2-second refresh. A released build would point at a real server and use the 60-second default.
